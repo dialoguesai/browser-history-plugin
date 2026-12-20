@@ -141,7 +141,7 @@
                     style="background:#fff;border-radius:4px;padding:2px;border:1px solid #d1d5db;" />
                 Detach Dialogues
             </button>
-            <span id="attachStatus"></span>
+            <span id="attachStatus" role="status"></span>
         </div>
         <p class="hint">Revoke access anytime in Topos → Sharing → Connected apps.</p>
         <h2>Use an AI browser assistant?</h2>
@@ -165,8 +165,6 @@
     </section>
 
     <section id="panel-general" class="panel" data-panel="general" role="tabpanel" hidden>
-        <div id="redirectSetupStatus" class="status-box status-warn" style="display:none;"></div>
-        <button type="button" id="retryRedirectSetup" style="display:none;margin-bottom:0.75rem;">Retry connection setup</button>
         <label style="display:flex;align-items:center;gap:0.5rem;">
             <input id="showStarButton" type="checkbox" style="width:auto;" />
             <span>Show on-page Star button</span>

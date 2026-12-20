@@ -96,8 +96,8 @@ Step-by-step integrator tutorials (register app → Dialogues auth → extension
 
 ## Install from GitHub
 
-Download and unzip **browser-history-plugin-v3.2.0.zip** from the
-[3.2.0 release](https://github.com/dialoguesai/browser-history-plugin/releases/tag/v3.2.0),
+Download and unzip **browser-history-plugin-v3.2.1.zip** from the
+[3.2.1 release](https://github.com/dialoguesai/browser-history-plugin/releases/tag/v3.2.1),
 or clone the repository below. The ZIP includes the extension and optional AI-tool
 installer. It is an unpacked Chromium extension, not a Chrome Web Store package
 or a signed Safari application.
@@ -114,7 +114,7 @@ Each unpacked install gets its own extension ID. **Load unpacked** in Chromium:
 3. Click **Load unpacked** and select the cloned folder (the directory that contains `manifest.json`).
 4. Pin the extension for quick access to **Options**.
 
-On first open of **Options → Topos**, redirect URIs for your install are registered automatically so Attach can complete.
+**Options → Topos → Attach Dialogues** registers the browser's redirect URLs and opens approval. If Dialogues asks you to wait before registering, try Attach again later.
 
 > **Chrome Web Store:** A store listing may use a fixed extension ID; install steps will match the store page when published.
 
@@ -181,7 +181,7 @@ Licensed under the [Apache License, Version 2.0](LICENSE).
 
 ## Version
 
-**3.2.0** — Dialogues Browser History (Manifest V3)
+**3.2.1** — Dialogues Browser History (Manifest V3)
 
 
 ## Toolbar artwork

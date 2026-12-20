@@ -3,12 +3,10 @@ import { openFirstRun } from './lib/agentSetup.js';
 console.log('[BACKGROUND] Service worker started');
 import { captureActor, actorBadge, handleActorMessage, bindPending } from './lib/actorRuntime.js';
 import { PendingActivity } from './lib/pendingActivity.js';
-import { getControlPlaneUrl } from './lib/config.js';
 import { buildSkipList, shouldSkipHostname } from './lib/skipDomains.js';
 import { dispatchRecord } from './lib/dispatch.js';
 import { exchangeGrantCode } from './lib/grantAccess.js';
 import { resetSupabaseClient } from './lib/supabaseIngest.js';
-import { registerInstallRedirects } from './lib/registerRedirect.js';
 import { isBridgePage, connectAgentTab, recordBridgeDelivery } from './lib/agentBridge.js';
 
 let skipDomains = buildSkipList([]);
@@ -16,33 +14,11 @@ let skipDomains = buildSkipList([]);
 let toposIngestFailureStreak = 0;
 
 function initFromStorage() {
-    chrome.storage.sync.get(
-        {
-            supabaseUrl: '',
-            anonKey: '',
-            skipDomains: [],
-            redirectSetupDone: false,
-            dialoguesControlPlaneUrl: ''
-        },
-        ({ skipDomains: userDomains, redirectSetupDone, dialoguesControlPlaneUrl }) => {
-            resetSupabaseClient();
-            skipDomains = buildSkipList(userDomains);
-            console.log('Effective skip list:', skipDomains);
-            const cp = getControlPlaneUrl();
-            if (cp && !dialoguesControlPlaneUrl) {
-                chrome.storage.sync.set({ dialoguesControlPlaneUrl: cp });
-            }
-            if (cp && !redirectSetupDone) {
-                registerInstallRedirects(cp)
-                    .then(() =>
-                        chrome.storage.sync.set({ redirectSetupDone: true, redirectSetupError: '' })
-                    )
-                    .catch((e) =>
-                        console.warn('[BACKGROUND] Redirect registration:', e?.message || e)
-                    );
-            }
-        }
-    );
+    chrome.storage.sync.get({ skipDomains: [] }, ({ skipDomains: userDomains }) => {
+        resetSupabaseClient();
+        skipDomains = buildSkipList(userDomains);
+        console.log('Effective skip list:', skipDomains);
+    });
 }
 
 /** Show or hide the "connection expired" (red) badge. Only for 401/403 — user must re-attach. */
