@@ -17,7 +17,7 @@ function memory(seed = {}) {
 
 test('content activity sends the local device name, ignoring stale synchronized names', async () => {
     const local = memory({ installationStorageVersion: 1, device_name: 'Work computer', dialoguesToken: 'test-grant', dialoguesResourceId: 'test-resource' });
-    const sync = memory({ device_name: 'Old shared name', redirectSetupDone: true, dialoguesControlPlaneUrl: 'https://cp.logu3s.com' });
+    const sync = memory({ device_name: 'Old shared name' });
     const tab = { id: 42, url: 'https://example.test/', groupId: -1 };
     globalThis.chrome = {
         storage: { local, sync, session: memory(), onChanged: event() },
@@ -35,6 +35,7 @@ test('content activity sends the local device name, ignoring stale synchronized 
         return new Response('{}', { status: 200 });
     };
     await import('../background.js');
+    chrome.storage.onChanged.listeners[0]({ skipDomains: { newValue: [] } }, 'sync');
     const send = () => new Promise(resolve => {
         chrome.runtime.onMessage.listeners[0]({ type: 'click', url: tab.url, visited_at: new Date().toISOString(), device_name: 'Old shared name', content: { text: 'Example' } }, { id: 'plugin', tab, frameId: 0 }, resolve);
     });
