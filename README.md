@@ -9,6 +9,7 @@
 </p>
 
 <p align="center">
+  <strong><a href="https://github.com/dialoguesai/browser-history-plugin/releases/download/v3.3.0/browser-history-plugin-v3.3.0.zip">Download v3.3.0 ZIP</a></strong> ·
   <a href="#quick-start">Install the extension</a> ·
   <a href="docs/ai-tool-setup.md">Set up your AI tool</a> ·
   <a href="docs/browser-support.md">Browser support</a> ·
@@ -18,6 +19,7 @@
 **Supports saving to**
 
 - [TOPOS](https://topos.dialogues.ai/docs/install-topos)
+- **[Local TOPOS node](#connect-to-a-local-topos-node)** for saving visits and browser events directly, with no Dialogues account required
 - [Supabase](https://supabase.com/docs/guides/getting-started)
 
 ## Trace a visit back to an AI chat
@@ -43,7 +45,7 @@ The extension includes adapters for **Codex and Claude Code**. Both use a local 
 
 ### Connect to a local TOPOS node
 
-Clone this repository and load it as an unpacked extension to send visits and browser events directly to a compatible TOPOS node running on this computer.
+The extension can send visits and browser events directly to a compatible TOPOS node running on this computer. Follow the [installation steps above](#quick-start) to get started.
 
 1. Open **Connection settings → Topos → Local Topos (no account)**.
 2. Copy the enrollment command shown there and run it in a terminal. It authorizes the extension’s origin to write browser visits and events. Confirm the request and copy the app key.
