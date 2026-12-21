@@ -38,8 +38,18 @@ The extension includes adapters for **Codex and Claude Code**. Both use a local 
 
 1. Download and extract the extension ZIP from the [GitHub release](https://github.com/dialoguesai/browser-history-plugin/releases/latest), or clone this repository.
 2. In Chrome 120 or later, open `chrome://extensions`, enable **Developer mode**, and choose **Load unpacked**. Select the directory containing `manifest.json`. For Safari, see the [development build instructions](docs/safari.md).
-3. Open the extension’s **Connection settings → Topos → Attach Dialogues** and approve access to your TOPOS node. Ordinary history capture starts here.
+3. Open the extension’s **Connection settings → Topos → Attach Dialogues** and approve access to your TOPOS node. For an account-free node, use [the local setup](#connect-to-a-local-topos-node).
 4. To record AI chat IDs, choose **Set up your AI tool** in connection settings. Follow the one-time setup for Codex or Claude Code, then start a new chat and ask the tool to open a page with TOPOS attribution. The handoff page shows the tool name and parent conversation before browsing begins. [AI tool setup and verification](docs/ai-tool-setup.md)
+
+### Connect to a local TOPOS node
+
+Clone this repository and load it as an unpacked extension to send visits and browser events directly to a compatible TOPOS node running on this computer.
+
+1. Open **Connection settings → Topos → Local Topos (no account)**.
+2. Copy the enrollment command shown there and run it in a terminal. It authorizes the extension’s origin to write browser visits and events. Confirm the request and copy the app key.
+3. Enter the node address (the default is `http://127.0.0.1:8676`) and app key, then choose **Connect local Topos**.
+
+The extension uses the local node while its key is configured. To revoke the key on the node, run `topos-node pushers disconnect browser-history-plugin`.
 
 ## Everyday browser history
 
