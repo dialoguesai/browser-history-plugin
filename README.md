@@ -43,7 +43,7 @@ The extension includes adapters for **Codex and Claude Code**. Both use a local 
 
 ### Connect to a local TOPOS node
 
-Clone this repository and load it as an unpacked extension to send visits and browser events directly to a compatible TOPOS node running on this computer.
+The extension can send visits and browser events directly to a compatible TOPOS node running on this computer. Follow the [installation steps above](#quick-start) to get started.
 
 1. Open **Connection settings → Topos → Local Topos (no account)**.
 2. Copy the enrollment command shown there and run it in a terminal. It authorizes the extension’s origin to write browser visits and events. Confirm the request and copy the app key.
