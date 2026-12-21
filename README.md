@@ -17,8 +17,8 @@
 
 **Supports saving to**
 
-- TOPOS
-- Supabase
+- [TOPOS](https://topos.dialogues.ai/docs/install-topos)
+- [Supabase](https://supabase.com/docs/guides/getting-started)
 
 ## Trace a visit back to an AI chat
 
