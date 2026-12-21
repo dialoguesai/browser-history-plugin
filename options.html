@@ -141,7 +141,7 @@
                     style="background:#fff;border-radius:4px;padding:2px;border:1px solid #d1d5db;" />
                 Detach Dialogues
             </button>
-            <span id="attachStatus"></span>
+            <span id="attachStatus" role="status"></span>
         </div>
         <p class="hint">Revoke access anytime in Topos → Sharing → Connected apps.</p>
 
@@ -161,10 +161,15 @@
         <div class="row-actions">
             <button type="button" id="connectLocalTopos" class="attach">Connect local Topos</button>
             <button type="button" id="disconnectLocalTopos" class="attach" style="display:none;">Disconnect local Topos</button>
-            <span id="localToposStatus"></span>
+            <span id="localToposStatus" role="status"></span>
         </div>
         <p class="hint">While a local key is set, browsing goes to the local node and not to Dialogues. Disconnect
             on the node with <code>topos-node pushers disconnect browser-history-plugin</code>.</p>
+
+        <h2>Use an AI browser assistant?</h2>
+        <p>Keep your browsing separate from your agent’s work, with a link to the conversation behind each AI visit.</p>
+        <p><a href="ai-setup.html">Set up your AI tool →</a></p>
+        <p class="hint">One-time setup for Codex or Claude Code. Your own history works without it.</p>
     </section>
 
     <section id="panel-supabase" class="panel" data-panel="supabase" role="tabpanel" hidden>
@@ -182,8 +187,6 @@
     </section>
 
     <section id="panel-general" class="panel" data-panel="general" role="tabpanel" hidden>
-        <div id="redirectSetupStatus" class="status-box status-warn" style="display:none;"></div>
-        <button type="button" id="retryRedirectSetup" style="display:none;margin-bottom:0.75rem;">Retry connection setup</button>
         <label style="display:flex;align-items:center;gap:0.5rem;">
             <input id="showStarButton" type="checkbox" style="width:auto;" />
             <span>Show on-page Star button</span>
