@@ -21,7 +21,7 @@ create table browserplugin (
   pinned           boolean,
   audible          boolean,
   muted            boolean,
-  opener_tab_id    integer
+  opener_tab_id    integer,
   referred_by      text
 );
 -- create the starred_websites table for important/starred pages
