@@ -129,7 +129,7 @@
     </nav>
 
     <section id="panel-topos" class="panel active" data-panel="topos" role="tabpanel">
-        <p class="hint">Connect once to write browsing data to <strong>your Topos</strong> via Dialogues Grant Access.</p>
+        <p class="hint">Send browser activity to your TOPOS account.</p>
         <div class="row-actions">
             <button type="button" id="attachDialogues" class="attach">
                 <img src="https://cp.logu3s.com/static/brand/dialogues_logo_icon.png" alt="" width="16" height="16"
@@ -143,13 +143,12 @@
             </button>
             <span id="attachStatus" role="status"></span>
         </div>
-        <p class="hint">Revoke access anytime in Topos → Sharing → Connected apps.</p>
+        <p class="hint">Revoke access in TOPOS → Sharing → Connected apps.</p>
 
         <h2 style="font-size:1rem;margin:1.5rem 0 0.25rem;">Local Topos (no account)</h2>
-        <p class="hint">A Topos running on this computer can take your browsing directly, with no Dialogues account.
-            In a terminal on this computer run:</p>
+        <p class="hint">Run this command in Terminal on the computer running TOPOS.</p>
         <pre id="localPusherCommand" style="white-space:pre-wrap;word-break:break-all;font-size:0.85rem;padding:0.5rem;border:1px solid #d1d5db;border-radius:6px;"></pre>
-        <p class="hint">Topos asks you to confirm, then prints a key once. Paste it here.</p>
+        <p class="hint">Confirm in Terminal, then copy the key into App key below. It appears only once.</p>
         <div style="display:flex;align-items:center;gap:0.75rem;margin-top:0.5rem;">
             <label for="toposLocalUrl" style="margin:0;white-space:nowrap;">Node address</label>
             <input id="toposLocalUrl" type="text" placeholder="http://127.0.0.1:8676" style="flex:1;min-width:0;" />
@@ -163,13 +162,12 @@
             <button type="button" id="disconnectLocalTopos" class="attach" style="display:none;">Disconnect local Topos</button>
             <span id="localToposStatus" role="status"></span>
         </div>
-        <p class="hint">While a local key is set, browsing goes to the local node and not to Dialogues. Disconnect
-            on the node with <code>topos-node pushers disconnect browser-history-plugin</code>.</p>
+        <p class="hint">With a local key, activity goes only to this node. To revoke the key, run <code>topos-node pushers disconnect browser-history-plugin</code>.</p>
 
-        <h2>Use an AI browser assistant?</h2>
-        <p>Keep your browsing separate from your agent’s work, with a link to the conversation behind each AI visit.</p>
+        <h2>AI browser assistants</h2>
+        <p>Link Codex or Claude Code visits to their conversations.</p>
         <p><a href="ai-setup.html">Set up your AI tool →</a></p>
-        <p class="hint">One-time setup for Codex or Claude Code. Your own history works without it.</p>
+
     </section>
 
     <section id="panel-supabase" class="panel" data-panel="supabase" role="tabpanel" hidden>

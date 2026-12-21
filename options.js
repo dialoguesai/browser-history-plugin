@@ -201,7 +201,7 @@ function launchChromeApproval(url) {
 
 attachDialoguesBtn.addEventListener('click', async () => {
     attachDialoguesBtn.disabled = true;
-    setAttachStatus('Preparing to connect this browser…');
+    setAttachStatus('Connecting…');
     let problem = 'Could not register this browser';
     try {
         const base = getControlPlaneUrl();
