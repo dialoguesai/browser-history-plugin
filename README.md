@@ -5,7 +5,7 @@
 <h1 align="center">Dialogues Browser History</h1>
 
 <p align="center">
-  Browser history for TOPOS that records which AI tool used a tab and which chat sent it there.
+  Record browser visits and see which AI tool and chat were behind an AI-controlled visit.
 </p>
 
 <p align="center">
@@ -14,6 +14,11 @@
   <a href="docs/browser-support.md">Browser support</a> ·
   <a href="LICENSE">Apache 2.0</a>
 </p>
+
+**Supports saving to**
+
+- TOPOS
+- Supabase
 
 ## Trace a visit back to an AI chat
 
