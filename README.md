@@ -9,6 +9,7 @@
 </p>
 
 <p align="center">
+  <strong><a href="https://github.com/dialoguesai/browser-history-plugin/releases/download/v3.3.0/browser-history-plugin-v3.3.0.zip">Download v3.3.0 ZIP</a></strong> ·
   <a href="#quick-start">Install the extension</a> ·
   <a href="docs/ai-tool-setup.md">Set up your AI tool</a> ·
   <a href="docs/browser-support.md">Browser support</a> ·
@@ -18,6 +19,7 @@
 **Supports saving to**
 
 - [TOPOS](https://topos.dialogues.ai/docs/install-topos)
+- **[Local TOPOS node](#connect-to-a-local-topos-node)** for saving visits and browser events directly, with no Dialogues account required
 - [Supabase](https://supabase.com/docs/guides/getting-started)
 
 ## Trace a visit back to an AI chat
